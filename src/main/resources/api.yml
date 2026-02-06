@@ -1,0 +1,122 @@
+openapi: 3.0.0
+info:
+  title: Zookeeper API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /animals:
+    get:
+      summary: List all animals
+      operationId: listAnimals
+      responses:
+        '200':
+          description: A list of animals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AnimalDto'
+    post:
+      summary: Add a new animal
+      operationId: addAnimal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAnimalDto'
+      responses:
+        '201':
+          description: Animal created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnimalDto'
+  /animals/{id}:
+    get:
+      summary: Get animal by ID
+      operationId: getAnimalById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Animal details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnimalDto'
+        '404':
+          description: Animal not found
+    put:
+      summary: Update animal details
+      operationId: updateAnimal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAnimalDto'
+      responses:
+        '200':
+          description: Animal updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnimalDto'
+        '404':
+          description: Animal not found
+    delete:
+      summary: Remove an animal
+      operationId: deleteAnimal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Animal deleted
+        '404':
+          description: Animal not found
+
+components:
+  schemas:
+    AnimalDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        age:
+          type: integer
+    CreateAnimalDto:
+      type: object
+      required:
+        - name
+        - type
+        - age
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        age:
+          type: integer
